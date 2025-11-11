@@ -4,17 +4,18 @@
  */
 package com.digital.vista;
 
-import com.digital.controlador.FuncionarioControlador; // Importación clave
-import com.digital.dao.DAOException; // Importación clave
-import com.digital.modelo.Funcionario; // Importación clave
+import com.digital.modelo.FuncionarioTableModel;
+import com.digital.controlador.FuncionarioControlador; 
+import com.digital.dao.DAOException; 
+import com.digital.modelo.Funcionario; 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.swing.JOptionPane;
 import java.util.ArrayList; 
 import java.util.List;
-import com.digital.vista.FuncionarioItem;
-import javax.swing.table.DefaultTableModel;// Para mostrar mensajes de éxito/error
+import com.digital.modelo.FuncionarioItem;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author user
@@ -55,17 +56,32 @@ public vista2() {
         cbxestadoCivil.addItem("Divorciado/a");
         cbxestadoCivil.addItem("Viudo/a");
         cbxestadoCivil.addItem("Unión Libre");
-        
+        //
+        cbxestadoCivilActualizar.addItem("Soltero/a");
+        cbxestadoCivilActualizar.addItem("Casado/a");
+        cbxestadoCivilActualizar.addItem("Divorciado/a");
+        cbxestadoCivilActualizar.addItem("Viudo/a");
+        cbxestadoCivilActualizar.addItem("Unión Libre");        
         // Inicializar ComboBox de Género/Sexo
         cbxgenero.addItem("M");
         cbxgenero.addItem("F");
         cbxgenero.addItem("Otro");
+        //Actualizar
+        cbxgeneroActualizar.addItem("M");
+        cbxgeneroActualizar.addItem("F");
+        cbxgeneroActualizar.addItem("Otro");
+        // Inicializar ComboBox de Tipo ID
+        cbxtipoID.addItem ("CC");
+        cbxtipoID.addItem ("CE");
+        cbxtipoID.addItem ("PA");
+        cbxtipoID.addItem ("TI");
+          
     }
 /**
      * Limpia todos los campos de texto en el panel de Crear.
      */
     private void limpiarCamposCrear() {
-        jttipoID.setText("");
+        
         jtnumId.setText("");
         jtnombres.setText("");
         jtapellidos.setText("");
@@ -76,6 +92,7 @@ public vista2() {
         // Re-seleccionar el primer elemento en los ComboBox
         cbxestadoCivil.setSelectedIndex(0);
         cbxgenero.setSelectedIndex(0);
+        cbxtipoID.setSelectedIndex (0);
     }
     private void actualizarTabla() {
         try {
@@ -156,7 +173,6 @@ public vista2() {
         jldireccion = new javax.swing.JLabel();
         jltelefono = new javax.swing.JLabel();
         jlfechaNacimiento = new javax.swing.JLabel();
-        jttipoID = new javax.swing.JTextField();
         jtnumId = new javax.swing.JTextField();
         jtnombres = new javax.swing.JTextField();
         jtapellidos = new javax.swing.JTextField();
@@ -168,6 +184,7 @@ public vista2() {
         btguardar = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         jtblmostrarFuncionarios = new javax.swing.JTable();
+        cbxtipoID = new javax.swing.JComboBox<>();
         jpactualizar = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -192,6 +209,8 @@ public vista2() {
         jttelefonoActualizar = new javax.swing.JTextField();
         jbactualizar = new javax.swing.JButton();
         jbeliminar = new javax.swing.JButton();
+        jtestadoCivilEstatico = new javax.swing.JTextField();
+        jtgeneroEstatico = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -245,14 +264,6 @@ public vista2() {
         jlfechaNacimiento.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         Jpcrear.add(jlfechaNacimiento);
         jlfechaNacimiento.setBounds(6, 178, 139, 20);
-
-        jttipoID.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jttipoIDActionPerformed(evt);
-            }
-        });
-        Jpcrear.add(jttipoID);
-        jttipoID.setBounds(165, 23, 89, 22);
 
         jtnumId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -325,7 +336,7 @@ public vista2() {
             }
         });
         Jpcrear.add(btguardar);
-        btguardar.setBounds(389, 177, 95, 23);
+        btguardar.setBounds(390, 180, 95, 23);
 
         jtblmostrarFuncionarios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -342,6 +353,9 @@ public vista2() {
 
         Jpcrear.add(jScrollPane2);
         jScrollPane2.setBounds(6, 218, 576, 238);
+
+        Jpcrear.add(cbxtipoID);
+        cbxtipoID.setBounds(170, 20, 80, 22);
 
         jTabbedPane1.addTab("Crear/Ver", Jpcrear);
 
@@ -389,8 +403,9 @@ public vista2() {
         jtnumIdActualizar.setBounds(190, 190, 150, 22);
 
         jlnombresActualizar.setText("Nombres");
+        jlnombresActualizar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel1.add(jlnombresActualizar);
-        jlnombresActualizar.setBounds(20, 230, 80, 16);
+        jlnombresActualizar.setBounds(20, 230, 80, 20);
 
         jtnombresActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -398,11 +413,12 @@ public vista2() {
             }
         });
         jPanel1.add(jtnombresActualizar);
-        jtnombresActualizar.setBounds(190, 230, 71, 22);
+        jtnombresActualizar.setBounds(190, 230, 110, 22);
 
         jlapellidosActualizar.setText("Apellidos");
+        jlapellidosActualizar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel1.add(jlapellidosActualizar);
-        jlapellidosActualizar.setBounds(20, 260, 70, 16);
+        jlapellidosActualizar.setBounds(20, 260, 70, 20);
 
         jtapellidosActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -410,11 +426,12 @@ public vista2() {
             }
         });
         jPanel1.add(jtapellidosActualizar);
-        jtapellidosActualizar.setBounds(190, 260, 71, 22);
+        jtapellidosActualizar.setBounds(190, 260, 110, 22);
 
         jlfechaNacimientoActualizar.setText("Fecha de nacimiento ");
+        jlfechaNacimientoActualizar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel1.add(jlfechaNacimientoActualizar);
-        jlfechaNacimientoActualizar.setBounds(20, 300, 113, 16);
+        jlfechaNacimientoActualizar.setBounds(20, 300, 117, 20);
 
         jtfechaNacimientoActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -422,7 +439,7 @@ public vista2() {
             }
         });
         jPanel1.add(jtfechaNacimientoActualizar);
-        jtfechaNacimientoActualizar.setBounds(190, 290, 71, 22);
+        jtfechaNacimientoActualizar.setBounds(190, 300, 120, 22);
 
         jltelefonoActualizar.setText("Telefono ");
         jPanel1.add(jltelefonoActualizar);
@@ -434,7 +451,7 @@ public vista2() {
             }
         });
         jPanel1.add(cbxestadoCivilActualizar);
-        cbxestadoCivilActualizar.setBounds(190, 320, 72, 22);
+        cbxestadoCivilActualizar.setBounds(280, 330, 72, 22);
 
         jlastadoCivilActualizar.setText("Estado civil");
         jPanel1.add(jlastadoCivilActualizar);
@@ -446,7 +463,7 @@ public vista2() {
             }
         });
         jPanel1.add(cbxgeneroActualizar);
-        cbxgeneroActualizar.setBounds(190, 350, 72, 22);
+        cbxgeneroActualizar.setBounds(280, 360, 72, 22);
 
         jlgeneroActualizar.setText("Genero");
         jPanel1.add(jlgeneroActualizar);
@@ -458,7 +475,7 @@ public vista2() {
             }
         });
         jPanel1.add(jtdireccionActualizar);
-        jtdireccionActualizar.setBounds(190, 380, 64, 22);
+        jtdireccionActualizar.setBounds(190, 390, 120, 22);
 
         jldireccionActualizar.setText("Direccion");
         jPanel1.add(jldireccionActualizar);
@@ -470,7 +487,7 @@ public vista2() {
             }
         });
         jPanel1.add(jttelefonoActualizar);
-        jttelefonoActualizar.setBounds(190, 410, 64, 22);
+        jttelefonoActualizar.setBounds(190, 420, 120, 22);
 
         jbactualizar.setText("ACTUALIZAR");
         jbactualizar.addActionListener(new java.awt.event.ActionListener() {
@@ -489,6 +506,16 @@ public vista2() {
         });
         jPanel1.add(jbeliminar);
         jbeliminar.setBounds(380, 330, 100, 23);
+
+        jtestadoCivilEstatico.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jtestadoCivilEstaticoActionPerformed(evt);
+            }
+        });
+        jPanel1.add(jtestadoCivilEstatico);
+        jtestadoCivilEstatico.setBounds(190, 330, 71, 22);
+        jPanel1.add(jtgeneroEstatico);
+        jtgeneroEstatico.setBounds(190, 360, 71, 22);
 
         jpactualizar.add(jPanel1);
         jPanel1.setBounds(0, 0, 580, 460);
@@ -531,7 +558,7 @@ public vista2() {
     private void btguardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btguardarActionPerformed
         // TODO add your handling code here:
         // 1. Obtener los datos de los campos de texto/comboboxes
-        String tipoId = jttipoID.getText().trim().toUpperCase();
+        String tipoId = (String) cbxtipoID.getSelectedItem();
         String numId = jtnumId.getText().trim();
         String nombres = jtnombres.getText().trim();
         String apellidos = jtapellidos.getText().trim();
@@ -545,13 +572,13 @@ public vista2() {
         Funcionario nuevoFuncionario = new Funcionario();
         Date fechaNacimiento = null;
         
-        // Manejo de errores centralizado para la GUI
+        
         try {
             // 2. Parsear la fecha de nacimiento (uso el formato "dd/MM/yyyy")
             if (fechaNacimientoStr.isEmpty()) {
                 throw new IllegalArgumentException("La Fecha de Nacimiento es obligatoria.");
             }
-            sdf.setLenient(false); // Para evitar que fechas inválidas se parseen (e.g. 30/02/2000)
+            sdf.setLenient(false);
             fechaNacimiento = sdf.parse(fechaNacimientoStr);
             
             // 3. Establecer los valores al objeto Funcionario
@@ -575,8 +602,8 @@ public vista2() {
                     JOptionPane.INFORMATION_MESSAGE);
             
             limpiarCamposCrear();
-            // Actualizar tabla (si tienes un método para eso, llama a actualizarTabla())
-            // actualizarTabla(); 
+            actualizarTabla(); 
+            cargarFuncionariosCombo();
             
         } catch (ParseException e) {
             JOptionPane.showMessageDialog(this, 
@@ -598,34 +625,8 @@ public vista2() {
                     "Error de Persistencia", 
                     JOptionPane.ERROR_MESSAGE);
         }
-    try {
-            // ... (pasos 1, 2, 3 de la creación) ...
-            
-            // 4. Llamar al controlador para CREAR
-            controlador.crear(nuevoFuncionario);
-            
-            // 5. Mostrar éxito y limpiar campos
-            JOptionPane.showMessageDialog(this, 
-                    "✅ ÉXITO: Funcionario creado correctamente.", 
-                    "Creación Exitosa", 
-                    JOptionPane.INFORMATION_MESSAGE);
-            
-            limpiarCamposCrear();
-            
-            // ¡NUEVO! Llama a actualizarTabla para recargar los datos
-            actualizarTabla(); 
-            
-        } catch (IllegalArgumentException e) {
-            // ... (manejo de errores de validación) ...
-        } catch (DAOException e) {
-            // ... (manejo de errores de DB) ...
-        }
-    
+       
     }//GEN-LAST:event_btguardarActionPerformed
-
-    private void jttipoIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jttipoIDActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jttipoIDActionPerformed
 
     private void jtTipoIdActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtTipoIdActualizarActionPerformed
         // TODO add your handling code here:
@@ -743,6 +744,8 @@ public vista2() {
                 jtapellidosActualizar.setText(f.getApellidos());
                 jtdireccionActualizar.setText(f.getDireccion());
                 jttelefonoActualizar.setText(f.getTelefono());
+                jtestadoCivilEstatico.setText(f.getEstadoCivil());
+                jtgeneroEstatico.setText(f.getSexo());
                 
                 // Formatear y mostrar la fecha
                 if (f.getFechaNacimiento() != null) {
@@ -754,6 +757,7 @@ public vista2() {
                 // 4. Seleccionar los valores en los ComboBoxes
                 cbxestadoCivilActualizar.setSelectedItem(f.getEstadoCivil());
                 cbxgeneroActualizar.setSelectedItem(f.getSexo());
+              
                 
                 // Habilitar botones de acción y campos para edición
                 jbactualizar.setEnabled(true);
@@ -799,7 +803,7 @@ public vista2() {
 
     private void jbeliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbeliminarActionPerformed
         // TODO add your handling code here:
-        // Obtener los IDs del funcionario seleccionado (usando los campos de texto, que están poblados)
+      
         String tipoId = jtTipoIdActualizar.getText().trim().toUpperCase();
         String numId = jtnumIdActualizar.getText().trim();
 
@@ -849,6 +853,10 @@ public vista2() {
     
     }//GEN-LAST:event_jbeliminarActionPerformed
 
+    private void jtestadoCivilEstaticoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtestadoCivilEstaticoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jtestadoCivilEstaticoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -892,6 +900,7 @@ public vista2() {
     private javax.swing.JComboBox<String> cbxestadoCivilActualizar;
     private javax.swing.JComboBox<String> cbxgenero;
     private javax.swing.JComboBox<String> cbxgeneroActualizar;
+    private javax.swing.JComboBox<String> cbxtipoID;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
@@ -923,15 +932,16 @@ public vista2() {
     private javax.swing.JTable jtblmostrarFuncionarios;
     private javax.swing.JTextField jtdireccion;
     private javax.swing.JTextField jtdireccionActualizar;
+    private javax.swing.JTextField jtestadoCivilEstatico;
     private javax.swing.JTextField jtfechaNacimiento;
     private javax.swing.JTextField jtfechaNacimientoActualizar;
+    private javax.swing.JTextField jtgeneroEstatico;
     private javax.swing.JTextField jtnombres;
     private javax.swing.JTextField jtnombresActualizar;
     private javax.swing.JTextField jtnumId;
     private javax.swing.JTextField jtnumIdActualizar;
     private javax.swing.JTextField jttelefono;
     private javax.swing.JTextField jttelefonoActualizar;
-    private javax.swing.JTextField jttipoID;
     private javax.swing.JLabel lbnumId;
     // End of variables declaration//GEN-END:variables
 }
